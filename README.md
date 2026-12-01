@@ -1,6 +1,14 @@
 # Fluent Yet Hard to Follow
 
-This repository accompanies *Why Are AI-Assisted ML Papers So Hard to Follow?* It contains the data collection, scoring, and drafting code and a notebook for regenerating figures on three writing patterns in machine-learning papers. The post calls these patterns No Ramp-Up, Narrative Clutter, and Broken Flow.
+Companion repository for [*Why Are AI-Assisted ML Papers So Hard to Follow?*](https://ch-shin.github.io/blog/fluent-yet-hard-to-follow/)
+
+## ICLR writing trends, 2018–2027
+
+![Yearly mean scores for No Ramp-Up, Narrative Clutter, and Broken Flow, centered on the pooled 2018–2022 average.](assets/fig3_iclr_10yr_trajectories.png)
+
+![Historical trends under alternative definitions of the three writing indices. Shaded bands show the middle half of individual paper scores.](assets/fig_s2_temporal_robustness.png)
+
+Across 94,346 ICLR submissions, all three indices were above their 2018–2022 baseline by 2027. The direction held under alternative index definitions, with Narrative Clutter showing the greatest sensitivity.
 
 ## Reproduce the figures
 
