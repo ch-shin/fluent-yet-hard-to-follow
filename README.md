@@ -1,6 +1,6 @@
 # Fluent Yet Hard to Follow
 
-This repository accompanies *Why Are AI-Assisted ML Papers So Hard to Follow?* It contains the data and code for regenerating figures on three writing patterns in machine-learning papers. The post calls these patterns No Ramp-Up, Narrative Clutter, and Broken Flow.
+This repository accompanies *Why Are AI-Assisted ML Papers So Hard to Follow?* It contains the data collection, scoring, and drafting code and a notebook for regenerating figures on three writing patterns in machine-learning papers. The post calls these patterns No Ramp-Up, Narrative Clutter, and Broken Flow.
 
 ## Reproduce the figures
 
@@ -28,6 +28,37 @@ For a command-line build, run `python plot_figures.py`. Use `--output /path/to/f
 | `historical_sensitivity.json` | Yearly means and 2027 effect sizes for alternative index specifications | S4 |
 
 The tables contain scores and grouping variables. The rewrite and prompting tables use the same sequential passage IDs to preserve matching across conditions. The export script records how these tables were derived from the study's saved results. [Data export script](scripts/export_figure_data.py)
+
+## Collect data and run the experiments
+
+The figure notebook uses the included scores. The study pipeline can also rebuild the inputs from the source corpora and rerun the controlled drafting and prompting experiments.
+
+```bash
+python -m pip install -r requirements-experiments.txt
+python run_pipeline.py collect
+python run_pipeline.py score
+python scripts/run_drafting_experiments.py --plan
+python run_pipeline.py draft
+```
+
+| Stage | Work performed | Requirements |
+| --- | --- | --- |
+| `collect` | Fetches OpenReview metadata and extracted text, applies the recorded format checks and length matching, builds the seeded year-stratified development sample, and fetches the SciSlopBench cohorts and FARS reviews. | `OPENREVIEW_USERNAME` and `OPENREVIEW_PASSWORD` for the metadata queries, network access, and disk space for the corpora. Set `HF_TOKEN` if required by Hugging Face. |
+| `score` | Scores the archival papers and five comparison cohorts, fits the indices on the analysis corpus after the recorded exclusions, and reruns the historical sensitivity analysis. | The collected corpora. Use `PAPER_SCORE_WORKERS` to adjust the number of scoring workers, which defaults to 8. |
+| `draft` | Selects the 20 Method passages, extracts technical notes, drafts with the three original models under each instruction, and evaluates fluency, fidelity, and the writing metrics. The standard drafts also form the human-versus-LLM paired comparison. | The collected passages, archival reference scores, and `PORTKEY_API_KEY` with access to the models used in the study. Use `PORTKEY_BASE_URL` for a configured Portkey gateway. |
+
+Use `python run_pipeline.py <stage> --plan` to list the commands without executing them. The full drafting run plans 580 model requests before retries or cache hits. Use `python run_pipeline.py draft --limit 1 --output /tmp/fluent-smoke` for a smaller paid run. Model responses are cached locally in `data/cache/llm/` so completed requests can be reused when resuming. [Drafting prompts](scripts/drafting_protocol.py)
+
+The scoring stages reproduce the parsing settings used for each group of measurements. The initial pass retained source placeholders such as `[CITE]` and `[MATH]` when present. The later No Ramp-Up passes stripped them.
+
+The collection code reads the live datasets. Use `PAPER_TEXT_REVISION` to select a particular revision of the [OpenReview paper-text corpus](https://huggingface.co/datasets/woog/open-text-detector-papers). The archived analysis used 97,298 usable papers and retained 94,346 after exclusions. The archival scoring step checks that exclusion count. Use a fresh checkout when changing corpus revisions so saved inputs and scoring checkpoints belong to the same run. Fresh model responses can produce different results. For the published figures, use the supplied score snapshots. [SciSlopBench](https://huggingface.co/datasets/yerim0210/Scientific_Slop) · [FARS reviews](https://huggingface.co/datasets/analemma-ai/fars-a-reviews)
+
+To render figures from a completed rerun, export its scores to a separate directory and pass that directory to the plotting command.
+
+```bash
+python scripts/export_figure_data.py data/eval_v2 --output figures/rerun-inputs
+python plot_figures.py --data figures/rerun-inputs --output figures/rerun
+```
 
 ## How to cite
 

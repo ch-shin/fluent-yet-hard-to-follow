@@ -1,0 +1,7 @@
+-r requirements.txt
+openreview-py==2.9.3
+PyMuPDF==2.1
+requests==2.34.2
+scipy==1.17.1
+tabulate==0.10.0
+universalizing-weak-supervision @ git+https://github.com/SprocketLab/universalizing-weak-supervision.git@eef07b3dac8033486ca196784d6e01cb91a43c9f

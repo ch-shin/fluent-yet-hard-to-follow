@@ -2,3 +2,15 @@
 __pycache__/
 .ipynb_checkpoints/
 figures/
+.env
+data/raw/
+data/cache/
+data/eval_v2/
+data/figures/
+data/human-written/
+data/llm-heavy/
+data/provenance/
+data/validation-iclr2026/
+data/manifest.*
+data/matching.json
+report/

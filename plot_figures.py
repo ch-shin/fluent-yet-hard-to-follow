@@ -516,15 +516,16 @@ def build_fig_s2_temporal_robustness(df_ho: pd.DataFrame, sens: dict, output: Pa
     return save_fig(fig, output, "fig_s2_temporal_robustness")
 
 
-def render_figures(output: Path = DEFAULT_OUTPUT) -> dict[str, Path]:
+def render_figures(output: Path = DEFAULT_OUTPUT, *, data: Path = DATA) -> dict[str, Path]:
     """Regenerate all data figures and copy the conceptual illustration."""
     output = Path(output)
+    data = Path(data)
     output.mkdir(parents=True, exist_ok=True)
-    cohorts = pd.read_parquet(DATA / "cohort_scores.parquet")
-    historical = pd.read_parquet(DATA / "historical_scores.parquet")
-    rewrites = pd.read_csv(DATA / "rewrite_scores.csv")
-    prompts = pd.read_csv(DATA / "prompting_scores.csv")
-    sensitivity = json.loads((DATA / "historical_sensitivity.json").read_text())
+    cohorts = pd.read_parquet(data / "cohort_scores.parquet")
+    historical = pd.read_parquet(data / "historical_scores.parquet")
+    rewrites = pd.read_csv(data / "rewrite_scores.csv")
+    prompts = pd.read_csv(data / "prompting_scores.csv")
+    sensitivity = json.loads((data / "historical_sensitivity.json").read_text())
     diagram = ROOT / "assets" / "fig0_writer_reader_asymmetry.png"
     with plt.rc_context(PLOT_STYLE):
         return {
@@ -542,7 +543,8 @@ def render_figures(output: Path = DEFAULT_OUTPUT) -> dict[str, Path]:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=DATA, help="Directory with exported figure inputs")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
-    for figure, path in render_figures(args.output).items():
+    for figure, path in render_figures(args.output, data=args.data).items():
         print(f"{figure}: {path}")
