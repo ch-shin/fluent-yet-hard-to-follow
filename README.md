@@ -6,6 +6,10 @@ Companion repository for [*Why Are AI-Assisted ML Papers So Hard to Follow?*](ht
 
 ![Yearly mean scores for No Ramp-Up, Narrative Clutter, and Broken Flow, centered on the pooled 2018–2022 average.](assets/fig3_iclr_10yr_trajectories.png)
 
+- **No Ramp-Up** captures fewer examples or cues for intuition, denser introductions, and more specialized terms early in the methods section.
+- **Narrative Clutter** captures frequent numerical expressions, statistical parentheticals, and mentions of seeds or statistical tests.
+- **Broken Flow** captures less word reuse between adjacent sentences and more distinct words in short passages.
+
 Across 94,346 ICLR submissions, all three writing indices were above their 2018–2022 baseline by 2027.
 
 ## Quick start
